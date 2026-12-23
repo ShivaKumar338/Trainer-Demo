@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoreShift Coaching — Online Fitness Coaching (Demo)</title>
+  <meta
+    name="description"
+    content="Bold, practical online fitness coaching for Hyderabad students and working professionals. Portfolio demo for CoreShift Coaching."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Demo Banner -->
+  <div id="demo-banner" class="demo-banner" role="note" hidden></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="CoreShift Coaching home">
+        <span id="logo-main" class="logo-main">CORESHIFT</span>
+        <span id="logo-sub" class="logo-sub">COACHING</span>
+      </a>
+      <a id="header-cta" class="header-cta" href="#" target="_blank" rel="noopener noreferrer">
+        ENQUIRE ON WHATSAPP
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Full-Screen Hero -->
+    <section class="hero">
+      <div class="hero-media">
+        <img id="hero-img" src="" alt="" fetchpriority="high" decoding="async" />
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="container hero-content">
+        <p id="location-tag" class="eyebrow"></p>
+        <h1 id="hero-title" class="hero-title"></h1>
+        <p id="hero-subcopy" class="hero-subcopy"></p>
+        <a id="hero-cta" class="btn-accent" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </section>
+
+    <!-- 2. Scrolling Text Strip -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span id="marquee-text-1" class="marquee-text"></span>
+        <span id="marquee-text-2" class="marquee-text"></span>
+      </div>
+    </div>
+
+    <!-- 3. Before / After Drag Slider (hidden until real, consented photos are added) -->
+    <section id="slider-section" class="section reveal" aria-labelledby="slider-title" hidden>
+      <div class="container">
+        <p id="slider-eyebrow" class="eyebrow"></p>
+        <h2 id="slider-title" class="section-title"></h2>
+        <p id="slider-note" class="slider-note"></p>
+
+        <div class="ba-wrapper" id="ba-wrapper">
+          <img id="ba-after-img" class="ba-img" src="" alt="" />
+          <div class="ba-before-layer" id="ba-before-layer">
+            <img id="ba-before-img" class="ba-img" src="" alt="" />
+          </div>
+          <span id="ba-before-label" class="ba-label ba-label-before"></span>
+          <span id="ba-after-label" class="ba-label ba-label-after"></span>
+          <div class="ba-divider" id="ba-divider">
+            <div class="ba-handle" aria-hidden="true">↔</div>
+          </div>
+          <input
+            id="ba-range"
+            class="ba-range"
+            type="range"
+            min="5"
+            max="95"
+            value="50"
+            aria-label="Drag to compare before and after placeholder images"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. About the Coach -->
+    <section class="section reveal" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-photo">
+          <img id="about-img" src="" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="about-copy">
+          <p id="about-eyebrow" class="eyebrow"></p>
+          <h2 id="about-title" class="section-title"></h2>
+          <div id="about-paragraphs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Programs as Large Numbered Rows (01, 02, 03) -->
+    <section class="section reveal" aria-labelledby="programs-title">
+      <div class="container">
+        <p id="programs-eyebrow" class="eyebrow"></p>
+        <h2 id="programs-title" class="section-title"></h2>
+        <div id="program-rows" class="program-rows"></div>
+      </div>
+    </section>
+
+    <!-- 6. Full-Width Training Photo + Huge Slogan -->
+    <section class="statement-banner reveal" aria-labelledby="statement-slogan">
+      <div class="statement-media">
+        <img id="statement-img" src="" alt="" loading="lazy" decoding="async" />
+        <div class="statement-overlay"></div>
+      </div>
+      <div class="statement-content">
+        <h2 id="statement-slogan" class="statement-slogan"></h2>
+        <p id="statement-sub" class="statement-sub"></p>
+      </div>
+    </section>
+
+    <!-- 7. Calorie Estimator (Labelled as an Estimate) -->
+    <section class="section reveal" aria-labelledby="calc-title">
+      <div class="container">
+        <p id="calc-eyebrow" class="eyebrow"></p>
+        <h2 id="calc-title" class="section-title"></h2>
+        <p id="calc-disclaimer" class="calc-disclaimer"></p>
+
+        <div class="calc-grid">
+          <form class="calc-form" id="calc-form" onsubmit="return false;">
+            <div class="calc-field">
+              <label for="calc-sex">Sex</label>
+              <select id="calc-sex">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calc-age">Age (years)</label>
+              <input id="calc-age" type="number" min="16" max="80" value="24" />
+            </div>
+            <div class="calc-field">
+              <label for="calc-height">Height (cm)</label>
+              <input id="calc-height" type="number" min="130" max="220" value="172" />
+            </div>
+            <div class="calc-field">
+              <label for="calc-weight">Weight (kg)</label>
+              <input id="calc-weight" type="number" min="35" max="180" value="70" />
+            </div>
+            <div class="calc-field calc-field-full">
+              <label for="calc-activity">Typical Weekly Activity</label>
+              <select id="calc-activity">
+                <option value="1.2">Mostly seated (desk / classes, minimal movement)</option>
+                <option value="1.375" selected>Lightly active (1–3 days movement)</option>
+                <option value="1.55">Moderately active (3–5 days training)</option>
+                <option value="1.725">Very active (6–7 days training)</option>
+              </select>
+            </div>
+            <div class="calc-field calc-field-full">
+              <label for="calc-goal">Estimate Target</label>
+              <select id="calc-goal">
+                <option value="0" selected>Maintenance estimate</option>
+                <option value="-350">Mild deficit estimate (−350 kcal)</option>
+                <option value="250">Mild surplus estimate (+250 kcal)</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="calc-result" aria-live="polite">
+            <span class="calc-output-label">ESTIMATED DAILY INTAKE</span>
+            <div id="calc-output" class="calc-output-number">2,260 KCAL</div>
+            <p class="calc-output-note">
+              Rough estimate only. Real energy needs vary by individual metabolism, sleep, and daily movement.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ -->
+    <section class="section reveal" aria-labelledby="faq-title">
+      <div class="container">
+        <p id="faq-eyebrow" class="eyebrow"></p>
+        <h2 id="faq-title" class="section-title"></h2>
+        <div id="faq-list" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- 9. Final WhatsApp Banner with Photo -->
+    <section class="final-banner reveal" aria-labelledby="final-title">
+      <div class="statement-media">
+        <img id="final-img" src="" alt="" loading="lazy" decoding="async" />
+        <div class="statement-overlay"></div>
+      </div>
+      <div class="container final-content">
+        <p id="final-eyebrow" class="eyebrow"></p>
+        <h2 id="final-title" class="section-title"></h2>
+        <p id="final-subcopy" class="final-subcopy"></p>
+        <a id="final-cta" class="btn-accent" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footer-note" class="footer-note"></p>
+      <p id="footer-disclaimer"></p>
+    </div>
+  </footer>
+
+  <!-- Sticky WhatsApp Bar (Mobile Only) -->
+  <div class="sticky-whatsapp">
+    <a id="sticky-cta" class="btn-accent" href="#" target="_blank" rel="noopener noreferrer"></a>
+  </div>
+
+  <script src="content.js"></script>
+  <script>
+    (function () {
+      var c = window.SITE_CONTENT;
+      if (!c) return;
+
+      var waUrl =
+        c.whatsapp.baseUrl +
+        "?text=" +
+        encodeURIComponent(c.whatsapp.prefilledMessage);
+
+      // Demo banner
+      var banner = document.getElementById("demo-banner");
+      if (c.demoBanner.show) {
+        banner.textContent = c.demoBanner.text;
+        banner.hidden = false;
+      }
+
+      // Brand & CTAs
+      document.getElementById("logo-main").textContent = c.brand.name;
+      document.getElementById("logo-sub").textContent = c.brand.subtext;
+      document.getElementById("location-tag").textContent = c.brand.locationTag;
+
+      [
+        { id: "header-cta", label: c.whatsapp.heroCta },
+        { id: "hero-cta", label: c.whatsapp.heroCta },
+        { id: "sticky-cta", label: c.whatsapp.stickyCta },
+        { id: "final-cta", label: c.whatsapp.finalCta },
+      ].forEach(function (btn) {
+        var el = document.getElementById(btn.id);
+        el.href = waUrl;
+        el.textContent = btn.label;
+      });
+
+      // 1. Hero
+      document.getElementById("hero-title").textContent = c.hero.headline;
+      document.getElementById("hero-subcopy").textContent = c.hero.subcopy;
+      document.getElementById("hero-img").src = c.hero.image.src;
+      document.getElementById("hero-img").alt = c.hero.image.alt;
+
+      // 2. Marquee
+      document.getElementById("marquee-text-1").textContent = c.marquee.phrase;
+      document.getElementById("marquee-text-2").textContent = c.marquee.phrase;
+
+      // 3. Before / After Slider (hidden unless c.slider.show is true)
+      var sliderSection = document.getElementById("slider-section");
+      if (c.slider.show) {
+        sliderSection.hidden = false;
+        document.getElementById("slider-eyebrow").textContent = c.slider.eyebrow;
+        document.getElementById("slider-title").textContent = c.slider.title;
+        document.getElementById("slider-note").textContent = c.slider.note;
+        document.getElementById("ba-before-label").textContent = c.slider.beforeLabel;
+        document.getElementById("ba-after-label").textContent = c.slider.afterLabel;
+        document.getElementById("ba-before-img").src = c.slider.beforeImage.src;
+        document.getElementById("ba-before-img").alt = c.slider.beforeImage.alt;
+        document.getElementById("ba-after-img").src = c.slider.afterImage.src;
+        document.getElementById("ba-after-img").alt = c.slider.afterImage.alt;
+
+        var range = document.getElementById("ba-range");
+        var beforeLayer = document.getElementById("ba-before-layer");
+        var divider = document.getElementById("ba-divider");
+        range.addEventListener("input", function () {
+          beforeLayer.style.clipPath = "inset(0 " + (100 - this.value) + "% 0 0)";
+          divider.style.left = this.value + "%";
+        });
+      }
+
+      // 4. About
+      document.getElementById("about-eyebrow").textContent = c.about.eyebrow;
+      document.getElementById("about-title").textContent = c.about.title;
+      document.getElementById("about-img").src = c.about.image.src;
+      document.getElementById("about-img").alt = c.about.image.alt;
+      var aboutWrap = document.getElementById("about-paragraphs");
+      c.about.paragraphs.forEach(function (text) {
+        var p = document.createElement("p");
+        p.textContent = text;
+        aboutWrap.appendChild(p);
+      });
+
+      // 5. Programs (01, 02, 03)
+      document.getElementById("programs-eyebrow").textContent = c.programs.eyebrow;
+      document.getElementById("programs-title").textContent = c.programs.title;
+      var programRows = document.getElementById("program-rows");
+      c.programs.items.forEach(function (item) {
+        var row = document.createElement("article");
+        row.className = "program-row";
+        var rowUrl =
+          c.whatsapp.baseUrl +
+          "?text=" +
+          encodeURIComponent(
+            c.whatsapp.prefilledMessage + " (Option " + item.number + ": " + item.name + ")"
+          );
+        row.innerHTML =
+          '<div class="program-num"></div>' +
+          '<div><h3 class="program-name"></h3><p class="program-desc"></p></div>' +
+          '<div class="program-action"><span class="program-price"></span>' +
+          '<a class="btn-row" target="_blank" rel="noopener noreferrer"></a></div>';
+        row.querySelector(".program-num").textContent = item.number;
+        row.querySelector(".program-name").textContent = item.name;
+        row.querySelector(".program-desc").textContent = item.description;
+        row.querySelector(".program-price").textContent = item.price;
+        var a = row.querySelector(".btn-row");
+        a.href = rowUrl;
+        a.textContent = item.ctaLabel;
+        programRows.appendChild(row);
+      });
+
+      // 6. Statement Banner
+      document.getElementById("statement-slogan").textContent = c.statement.slogan;
+      document.getElementById("statement-sub").textContent = c.statement.subtext;
+      document.getElementById("statement-img").src = c.statement.image.src;
+      document.getElementById("statement-img").alt = c.statement.image.alt;
+
+      // 7. Calorie Estimator
+      document.getElementById("calc-eyebrow").textContent = c.calculator.eyebrow;
+      document.getElementById("calc-title").textContent = c.calculator.title;
+      document.getElementById("calc-disclaimer").textContent = c.calculator.disclaimer;
+
+      function updateCalories() {
+        var sex = document.getElementById("calc-sex").value;
+        var age = parseFloat(document.getElementById("calc-age").value) || 24;
+        var height = parseFloat(document.getElementById("calc-height").value) || 172;
+        var weight = parseFloat(document.getElementById("calc-weight").value) || 70;
+        var activity = parseFloat(document.getElementById("calc-activity").value) || 1.375;
+        var goal = parseFloat(document.getElementById("calc-goal").value) || 0;
+
+        // Mifflin-St Jeor equation
+        var bmr = 10 * weight + 6.25 * height - 5 * age + (sex === "male" ? 5 : -161);
+        var estimate = Math.max(1200, Math.round(bmr * activity + goal));
+        document.getElementById("calc-output").textContent =
+          estimate.toLocaleString("en-IN") + " KCAL";
+      }
+      ["calc-sex", "calc-age", "calc-height", "calc-weight", "calc-activity", "calc-goal"].forEach(
+        function (id) {
+          document.getElementById(id).addEventListener("input", updateCalories);
+        }
+      );
+      updateCalories();
+
+      // 8. FAQ
+      document.getElementById("faq-eyebrow").textContent = c.faq.eyebrow;
+      document.getElementById("faq-title").textContent = c.faq.title;
+      var faqList = document.getElementById("faq-list");
+      c.faq.items.forEach(function (item) {
+        var d = document.createElement("details");
+        d.className = "faq-item";
+        d.innerHTML =
+          '<summary class="faq-question"></summary><p class="faq-answer"></p>';
+        d.querySelector(".faq-question").textContent = item.question;
+        d.querySelector(".faq-answer").textContent = item.answer;
+        faqList.appendChild(d);
+      });
+
+      // 9. Final Banner & Footer
+      document.getElementById("final-eyebrow").textContent = c.finalBanner.eyebrow;
+      document.getElementById("final-title").textContent = c.finalBanner.title;
+      document.getElementById("final-subcopy").textContent = c.finalBanner.subcopy;
+      document.getElementById("final-img").src = c.finalBanner.image.src;
+      document.getElementById("final-img").alt = c.finalBanner.image.alt;
+
+      document.getElementById("footer-note").textContent = c.brand.footerNote;
+      document.getElementById("footer-disclaimer").textContent = c.brand.disclaimer;
+
+      // Subtle Reveal on Scroll
+      var reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        reveals.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        reveals.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
