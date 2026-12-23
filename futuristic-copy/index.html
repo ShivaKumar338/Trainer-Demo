@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoreShift Coaching — Futuristic Scroll Story (Demo)</title>
+  <meta
+    name="description"
+    content="Practical online fitness coaching for Hyderabad students and working professionals. Futuristic scroll story demo for CoreShift Coaching."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating Particle Field -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Slide Progress Dots -->
+  <nav id="slide-dots" class="slide-dots" aria-label="Slide progress">
+    <a href="#hero-slide" class="slide-dot is-active" data-slide="hero-slide" aria-label="Jump to Hero"></a>
+    <a href="#statement" class="slide-dot" data-slide="statement" aria-label="Jump to Statement"></a>
+    <a href="#train" class="slide-dot" data-slide="train" aria-label="Jump to Train"></a>
+    <a href="#fuel" class="slide-dot" data-slide="fuel" aria-label="Jump to Fuel"></a>
+    <a href="#recover" class="slide-dot" data-slide="recover" aria-label="Jump to Recover"></a>
+  </nav>
+
+  <!-- Demo Banner -->
+  <div id="demo-banner" class="demo-banner" role="note" hidden></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="CoreShift Coaching home">
+        <span id="logo-main" class="logo-main">CORESHIFT</span>
+        <span id="logo-sub" class="logo-sub">COACHING</span>
+      </a>
+      <nav class="header-nav" aria-label="Story sections">
+        <a href="#train">Train</a>
+        <a href="#fuel">Fuel</a>
+        <a href="#recover">Recover</a>
+        <a href="#plans">Plans</a>
+        <a href="#slider-section">Compare</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a id="header-cta" class="header-cta" href="#" target="_blank" rel="noopener noreferrer">
+        ENQUIRE ON WHATSAPP
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero + Interactive Body Hotspots -->
+    <section id="hero-slide" class="hero slide-section" data-slide-index="0">
+      <div class="slide-inner">
+        <div class="hero-shell">
+        <div class="hero-copy">
+          <p id="location-tag" class="eyebrow"></p>
+          <h1 id="hero-title" class="hero-title"></h1>
+          <p id="hero-subcopy" class="hero-subcopy"></p>
+          <a id="hero-cta" class="btn-accent" href="#" target="_blank" rel="noopener noreferrer"></a>
+          <p class="hero-hint">Tap a glowing node on the body to inspect</p>
+        </div>
+
+        <div class="hero-stage" id="hero-stage">
+          <img id="hero-img" class="hero-body-img" src="images/hero-body.png" alt="Futuristic 3D translucent body visualization with glowing lime-green muscle groups" fetchpriority="high" decoding="async" />
+          <div class="hero-stage-vignette"></div>
+          <div id="hotspot-layer"></div>
+        </div>
+
+        <div id="hotspot-panel" class="hotspot-panel" role="region" aria-live="polite" hidden>
+          <div class="hotspot-panel-head">
+            <h2 id="hotspot-panel-title" class="hotspot-panel-title"></h2>
+            <button id="hotspot-close" class="hotspot-close" type="button" aria-label="Close muscle details">×</button>
+          </div>
+          <p id="hotspot-panel-detail" class="hotspot-panel-detail"></p>
+        </div>
+      </div>
+      </div>
+      <div class="slide-dim" aria-hidden="true"></div>
+    </section>
+
+    <!-- Statement: Word-by-Word Reveal -->
+    <section id="statement" class="statement-slide slide-section" data-slide-index="1" aria-label="Training philosophy">
+      <div class="slide-inner statement-inner">
+        <div class="container">
+          <p id="statement-words" class="statement-words">Train with purpose. Eat to fuel it. Recover well. Show up again tomorrow.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Trainer -->
+    <section id="trainer" class="section reveal" aria-labelledby="trainer-title">
+      <div class="container trainer-grid">
+        <div class="trainer-photo">
+          <img id="trainer-img" src="" alt="" loading="lazy" decoding="async" />
+          <span id="trainer-badge" class="trainer-badge"></span>
+        </div>
+        <div class="trainer-copy">
+          <p id="trainer-eyebrow" class="eyebrow"></p>
+          <h2 id="trainer-title" class="section-title"></h2>
+          <div id="trainer-paragraphs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span id="marquee-text-1" class="marquee-text"></span>
+        <span id="marquee-text-2" class="marquee-text"></span>
+      </div>
+    </div>
+
+    <!-- 2. Train Chapter (Muscle Fibres + Heart Cardio) -->
+    <section id="train" class="section slide-section" data-slide-index="2" aria-labelledby="train-title">
+      <div class="slide-inner">
+        <div class="container">
+        <p id="train-eyebrow" class="eyebrow"></p>
+        <h2 id="train-title" class="section-title"></h2>
+        <p id="train-lead" class="section-lead"></p>
+
+        <div class="train-grid">
+          <article class="train-card">
+            <div class="story-media train-media-wide" data-zoom>
+              <img id="train-strength-img" class="story-img" src="" alt="" loading="lazy" decoding="async" />
+            </div>
+            <span id="train-strength-tag" class="story-tag"></span>
+            <h3 id="train-strength-title"></h3>
+            <p id="train-strength-copy"></p>
+          </article>
+
+          <article class="train-card">
+            <div class="story-media train-media-square" data-zoom>
+              <img id="train-cardio-img" class="story-img" src="" alt="" loading="lazy" decoding="async" />
+            </div>
+            <span id="train-cardio-tag" class="story-tag"></span>
+            <h3 id="train-cardio-title"></h3>
+            <p id="train-cardio-copy"></p>
+          </article>
+        </div>
+      </div>
+      </div>
+      <div class="slide-dim" aria-hidden="true"></div>
+    </section>
+
+    <!-- 3. Fuel Chapter (Nutrition + Calorie Estimator) -->
+    <section id="fuel" class="section slide-section" data-slide-index="3" aria-labelledby="fuel-title">
+      <div class="slide-inner">
+        <div class="container">
+        <p id="fuel-eyebrow" class="eyebrow"></p>
+        <h2 id="fuel-title" class="section-title"></h2>
+        <p id="fuel-lead" class="section-lead"></p>
+
+        <div class="fuel-grid">
+          <div class="story-media fuel-media" data-zoom>
+            <img id="fuel-img" class="story-img" src="" alt="" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="calc-card">
+            <p id="calc-eyebrow" class="eyebrow"></p>
+            <h3 id="calc-title" class="calc-card-title"></h3>
+            <p id="calc-disclaimer" class="calc-disclaimer"></p>
+
+            <form class="calc-form" onsubmit="return false;">
+              <div class="calc-field">
+                <label for="calc-sex">Sex</label>
+                <select id="calc-sex">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+              <div class="calc-field">
+                <label for="calc-age">Age (Years)</label>
+                <input id="calc-age" type="number" min="16" max="80" value="24" />
+              </div>
+              <div class="calc-field">
+                <label for="calc-height">Height (cm)</label>
+                <input id="calc-height" type="number" min="130" max="220" value="172" />
+              </div>
+              <div class="calc-field">
+                <label for="calc-weight">Weight (kg)</label>
+                <input id="calc-weight" type="number" min="35" max="180" value="70" />
+              </div>
+              <div class="calc-field">
+                <label for="calc-activity">Weekly Activity</label>
+                <select id="calc-activity">
+                  <option value="1.2">Mostly seated / desk job</option>
+                  <option value="1.375" selected>Light activity (2–3 sessions)</option>
+                  <option value="1.55">Moderate (4–5 sessions)</option>
+                  <option value="1.725">Very active (6+ sessions)</option>
+                </select>
+              </div>
+              <div class="calc-field">
+                <label for="calc-goal">Direction</label>
+                <select id="calc-goal">
+                  <option value="-350">Gradual fat loss (-350 kcal)</option>
+                  <option value="0" selected>Maintenance</option>
+                  <option value="250">Gradual lean gain (+250 kcal)</option>
+                </select>
+              </div>
+            </form>
+
+            <div class="calc-result" aria-live="polite">
+              <p class="calc-result-label">ESTIMATED DAILY TARGET</p>
+              <div id="calc-output" class="calc-result-number">2,260 KCAL</div>
+              <p class="calc-result-note">Starting estimate only — adjusted in coaching based on real weekly feedback.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="slide-dim" aria-hidden="true"></div>
+    </section>
+
+    <!-- 4. Recover Chapter -->
+    <section id="recover" class="section slide-section" data-slide-index="4" aria-labelledby="recover-title">
+      <div class="slide-inner">
+        <div class="container">
+        <p id="recover-eyebrow" class="eyebrow"></p>
+        <h2 id="recover-title" class="section-title"></h2>
+        <p id="recover-lead" class="section-lead"></p>
+
+        <div class="recover-grid">
+          <div class="story-media recover-media" data-zoom>
+            <img id="recover-img" class="story-img" src="" alt="" loading="lazy" decoding="async" />
+          </div>
+          <ul id="recover-points" class="recover-list"></ul>
+        </div>
+      </div>
+      </div>
+      <div class="slide-dim" aria-hidden="true"></div>
+    </section>
+
+    <!-- 5. Plans / Programs -->
+    <section id="plans" class="section reveal" aria-labelledby="programs-title">
+      <div class="container">
+        <p id="programs-eyebrow" class="eyebrow"></p>
+        <h2 id="programs-title" class="section-title"></h2>
+        <div id="program-rows" class="program-list"></div>
+      </div>
+    </section>
+
+    <!-- 6. Before / After Sliders -->
+    <section id="slider-section" class="section reveal" aria-labelledby="slider-title" hidden>
+      <div class="container">
+        <p id="slider-eyebrow" class="eyebrow"></p>
+        <h2 id="slider-title" class="section-title"></h2>
+        <p id="slider-note" class="slider-note"></p>
+        <div class="ba-grid" id="ba-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="section reveal" aria-labelledby="faq-title">
+      <div class="container">
+        <p id="faq-eyebrow" class="eyebrow"></p>
+        <h2 id="faq-title" class="section-title"></h2>
+        <div id="faq-list" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- 8. Final WhatsApp Banner -->
+    <section class="final-banner reveal" aria-labelledby="final-title">
+      <div class="final-media">
+        <img id="final-img" src="" alt="" loading="lazy" decoding="async" />
+        <div class="final-overlay"></div>
+      </div>
+      <div class="container final-content">
+        <p id="final-eyebrow" class="eyebrow"></p>
+        <h2 id="final-title" class="section-title"></h2>
+        <p id="final-subcopy" class="final-subcopy"></p>
+        <a id="final-cta" class="btn-accent" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footer-note" class="footer-note"></p>
+      <p id="footer-disclaimer"></p>
+    </div>
+  </footer>
+
+  <!-- Sticky WhatsApp Bar (Mobile Only) -->
+  <div class="sticky-whatsapp">
+    <a id="sticky-cta" class="btn-accent" href="#" target="_blank" rel="noopener noreferrer"></a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="content.js"></script>
+  <script>
+    (function () {
+      var c = window.SITE_CONTENT;
+      if (!c) return;
+
+      var prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      var waUrl =
+        c.whatsapp.baseUrl +
+        "?text=" +
+        encodeURIComponent(c.whatsapp.prefilledMessage);
+
+      // Demo banner
+      var banner = document.getElementById("demo-banner");
+      if (c.demoBanner.show) {
+        banner.textContent = c.demoBanner.text;
+        banner.hidden = false;
+      }
+
+      // Brand & CTAs
+      document.getElementById("logo-main").textContent = c.brand.name;
+      document.getElementById("logo-sub").textContent = c.brand.subtext;
+      document.getElementById("location-tag").textContent = c.brand.locationTag;
+
+      [
+        { id: "header-cta", label: c.whatsapp.heroCta },
+        { id: "hero-cta", label: c.whatsapp.heroCta },
+        { id: "sticky-cta", label: c.whatsapp.stickyCta },
+        { id: "final-cta", label: c.whatsapp.finalCta },
+      ].forEach(function (btn) {
+        var el = document.getElementById(btn.id);
+        el.href = waUrl;
+        el.textContent = btn.label;
+      });
+
+      // 1. Hero + Interactive Body Hotspots
+      document.getElementById("hero-title").textContent = c.hero.headline;
+      document.getElementById("hero-subcopy").textContent = c.hero.subcopy;
+      document.getElementById("hero-img").src = c.hero.image.src;
+      document.getElementById("hero-img").alt = c.hero.image.alt;
+
+      var hotspotLayer = document.getElementById("hotspot-layer");
+      var hotspotPanel = document.getElementById("hotspot-panel");
+      var hotspotTitle = document.getElementById("hotspot-panel-title");
+      var hotspotDetail = document.getElementById("hotspot-panel-detail");
+      var hotspotClose = document.getElementById("hotspot-close");
+      var activeHotspotId = null;
+
+      function closeHotspotPanel() {
+        activeHotspotId = null;
+        hotspotPanel.hidden = true;
+        hotspotLayer.querySelectorAll(".hotspot").forEach(function (btn) {
+          btn.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      c.hero.hotspots.forEach(function (spot) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hotspot";
+        btn.style.left = spot.x + "%";
+        btn.style.top = spot.y + "%";
+        btn.setAttribute("aria-label", "Inspect " + spot.label);
+        btn.setAttribute("aria-expanded", "false");
+        btn.innerHTML = '<span class="hotspot-ring"></span><span class="hotspot-dot"></span>';
+        btn.addEventListener("click", function () {
+          if (activeHotspotId === spot.id) {
+            closeHotspotPanel();
+            return;
+          }
+          activeHotspotId = spot.id;
+          hotspotTitle.textContent = spot.title;
+          hotspotDetail.textContent = spot.detail;
+          hotspotPanel.hidden = false;
+          hotspotLayer.querySelectorAll(".hotspot").forEach(function (b) {
+            b.setAttribute("aria-expanded", b === btn ? "true" : "false");
+          });
+        });
+        hotspotLayer.appendChild(btn);
+      });
+
+      hotspotClose.addEventListener("click", closeHotspotPanel);
+
+      // Statement words population
+      var statementWordsEl = document.getElementById("statement-words");
+      var wordSpans = [];
+      if (c.statementSection && c.statementSection.words) {
+        statementWordsEl.textContent = "";
+        c.statementSection.words.forEach(function (w, idx) {
+          var span = document.createElement("span");
+          span.className = "statement-word" + (w.key ? " is-key" : "");
+          span.textContent = w.text;
+          if (prefersReducedMotion) {
+            span.classList.add("is-lit");
+          }
+          statementWordsEl.appendChild(span);
+          wordSpans.push(span);
+          if (idx < c.statementSection.words.length - 1) {
+            statementWordsEl.appendChild(document.createTextNode(" "));
+          }
+        });
+      }
+
+      // Demo Trainer
+      if (c.trainer) {
+        document.getElementById("trainer-eyebrow").textContent = c.trainer.eyebrow;
+        document.getElementById("trainer-title").textContent = c.trainer.title;
+        document.getElementById("trainer-badge").textContent = c.trainer.badge;
+        document.getElementById("trainer-img").src = c.trainer.image.src;
+        document.getElementById("trainer-img").alt = c.trainer.image.alt;
+        var trainerWrap = document.getElementById("trainer-paragraphs");
+        c.trainer.paragraphs.forEach(function (text) {
+          var p = document.createElement("p");
+          p.textContent = text;
+          trainerWrap.appendChild(p);
+        });
+      }
+
+      // Marquee
+      document.getElementById("marquee-text-1").textContent = c.marquee.phrase;
+      document.getElementById("marquee-text-2").textContent = c.marquee.phrase;
+
+      // 2. Train
+      document.getElementById("train-eyebrow").textContent = c.train.eyebrow;
+      document.getElementById("train-title").textContent = c.train.title;
+      document.getElementById("train-lead").textContent = c.train.lead;
+      document.getElementById("train-strength-img").src = c.train.strength.image.src;
+      document.getElementById("train-strength-img").alt = c.train.strength.image.alt;
+      document.getElementById("train-strength-tag").textContent = c.train.strength.tag;
+      document.getElementById("train-strength-title").textContent = c.train.strength.title;
+      document.getElementById("train-strength-copy").textContent = c.train.strength.copy;
+      document.getElementById("train-cardio-img").src = c.train.cardio.image.src;
+      document.getElementById("train-cardio-img").alt = c.train.cardio.image.alt;
+      document.getElementById("train-cardio-tag").textContent = c.train.cardio.tag;
+      document.getElementById("train-cardio-title").textContent = c.train.cardio.title;
+      document.getElementById("train-cardio-copy").textContent = c.train.cardio.copy;
+
+      // 3. Fuel + Calorie Estimator
+      document.getElementById("fuel-eyebrow").textContent = c.fuel.eyebrow;
+      document.getElementById("fuel-title").textContent = c.fuel.title;
+      document.getElementById("fuel-lead").textContent = c.fuel.lead;
+      document.getElementById("fuel-img").src = c.fuel.image.src;
+      document.getElementById("fuel-img").alt = c.fuel.image.alt;
+      document.getElementById("calc-eyebrow").textContent = c.fuel.calculator.eyebrow;
+      document.getElementById("calc-title").textContent = c.fuel.calculator.title;
+      document.getElementById("calc-disclaimer").textContent = c.fuel.calculator.disclaimer;
+
+      function updateCalories() {
+        var sex = document.getElementById("calc-sex").value;
+        var age = parseFloat(document.getElementById("calc-age").value) || 24;
+        var height = parseFloat(document.getElementById("calc-height").value) || 172;
+        var weight = parseFloat(document.getElementById("calc-weight").value) || 70;
+        var activity = parseFloat(document.getElementById("calc-activity").value) || 1.375;
+        var goal = parseFloat(document.getElementById("calc-goal").value) || 0;
+
+        var bmr = 10 * weight + 6.25 * height - 5 * age + (sex === "male" ? 5 : -161);
+        var estimate = Math.max(1200, Math.round(bmr * activity + goal));
+        document.getElementById("calc-output").textContent =
+          estimate.toLocaleString("en-IN") + " KCAL";
+      }
+      ["calc-sex", "calc-age", "calc-height", "calc-weight", "calc-activity", "calc-goal"].forEach(
+        function (id) {
+          document.getElementById(id).addEventListener("input", updateCalories);
+        }
+      );
+      updateCalories();
+
+      // 4. Recover
+      document.getElementById("recover-eyebrow").textContent = c.recover.eyebrow;
+      document.getElementById("recover-title").textContent = c.recover.title;
+      document.getElementById("recover-lead").textContent = c.recover.lead;
+      document.getElementById("recover-img").src = c.recover.image.src;
+      document.getElementById("recover-img").alt = c.recover.image.alt;
+      var recoverPoints = document.getElementById("recover-points");
+      c.recover.points.forEach(function (pt) {
+        var li = document.createElement("li");
+        li.textContent = pt;
+        recoverPoints.appendChild(li);
+      });
+
+      // 5. Plans
+      document.getElementById("programs-eyebrow").textContent = c.programs.eyebrow;
+      document.getElementById("programs-title").textContent = c.programs.title;
+      var programRows = document.getElementById("program-rows");
+      c.programs.items.forEach(function (item) {
+        var row = document.createElement("article");
+        row.className = "program-row";
+        var rowUrl =
+          c.whatsapp.baseUrl +
+          "?text=" +
+          encodeURIComponent(
+            c.whatsapp.prefilledMessage + " (Option " + item.number + ": " + item.name + ")"
+          );
+        row.innerHTML =
+          '<div class="program-num"></div>' +
+          '<div><h3 class="program-name"></h3><p class="program-desc"></p></div>' +
+          '<div class="program-action"><span class="program-price"></span>' +
+          '<a class="btn-row" target="_blank" rel="noopener noreferrer"></a></div>';
+        row.querySelector(".program-num").textContent = item.number;
+        row.querySelector(".program-name").textContent = item.name;
+        row.querySelector(".program-desc").textContent = item.description;
+        row.querySelector(".program-price").textContent = item.price;
+        var a = row.querySelector(".btn-row");
+        a.href = rowUrl;
+        a.textContent = item.ctaLabel;
+        programRows.appendChild(row);
+      });
+
+      // 6. Before / After Sliders
+      var sliderSection = document.getElementById("slider-section");
+      if (c.slider.show && c.slider.pairs && c.slider.pairs.length) {
+        sliderSection.hidden = false;
+        document.getElementById("slider-eyebrow").textContent = c.slider.eyebrow;
+        document.getElementById("slider-title").textContent = c.slider.title;
+        document.getElementById("slider-note").textContent = c.slider.note;
+
+        var baGrid = document.getElementById("ba-grid");
+        c.slider.pairs.forEach(function (pair) {
+          var card = document.createElement("div");
+          card.className = "ba-card";
+
+          var label = document.createElement("h3");
+          label.className = "ba-card-label";
+          label.textContent = pair.label;
+          card.appendChild(label);
+
+          var wrapper = document.createElement("div");
+          wrapper.className = "ba-wrapper";
+
+          var afterImg = document.createElement("img");
+          afterImg.className = "ba-img";
+          afterImg.src = pair.afterImage.src;
+          afterImg.alt = pair.afterImage.alt;
+
+          var beforeLayer = document.createElement("div");
+          beforeLayer.className = "ba-before-layer";
+          var beforeImg = document.createElement("img");
+          beforeImg.className = "ba-img";
+          beforeImg.src = pair.beforeImage.src;
+          beforeImg.alt = pair.beforeImage.alt;
+          beforeLayer.appendChild(beforeImg);
+
+          var beforeTag = document.createElement("span");
+          beforeTag.className = "ba-label ba-label-before";
+          beforeTag.textContent = c.slider.beforeLabel;
+
+          var afterTag = document.createElement("span");
+          afterTag.className = "ba-label ba-label-after";
+          afterTag.textContent = c.slider.afterLabel;
+
+          var divider = document.createElement("div");
+          divider.className = "ba-divider";
+          var handle = document.createElement("div");
+          handle.className = "ba-handle";
+          handle.setAttribute("aria-hidden", "true");
+          handle.textContent = "↔";
+          divider.appendChild(handle);
+
+          var range = document.createElement("input");
+          range.className = "ba-range";
+          range.type = "range";
+          range.min = "0";
+          range.max = "100";
+          range.value = "50";
+          range.setAttribute(
+            "aria-label",
+            pair.label + ": drag to compare before and after images"
+          );
+
+          function updatePosition(val) {
+            var clamped = Math.max(0, Math.min(100, Number(val)));
+            beforeLayer.style.clipPath = "inset(0 " + (100 - clamped) + "% 0 0)";
+            divider.style.left = clamped + "%";
+          }
+
+          range.addEventListener("input", function () {
+            updatePosition(this.value);
+          });
+
+          updatePosition(50);
+
+          wrapper.appendChild(afterImg);
+          wrapper.appendChild(beforeLayer);
+          wrapper.appendChild(beforeTag);
+          wrapper.appendChild(afterTag);
+          wrapper.appendChild(divider);
+          wrapper.appendChild(range);
+          card.appendChild(wrapper);
+          baGrid.appendChild(card);
+        });
+      }
+
+      // 7. FAQ
+      document.getElementById("faq-eyebrow").textContent = c.faq.eyebrow;
+      document.getElementById("faq-title").textContent = c.faq.title;
+      var faqList = document.getElementById("faq-list");
+      c.faq.items.forEach(function (item) {
+        var d = document.createElement("details");
+        d.className = "faq-item";
+        d.innerHTML =
+          '<summary class="faq-question"></summary><p class="faq-answer"></p>';
+        d.querySelector(".faq-question").textContent = item.question;
+        d.querySelector(".faq-answer").textContent = item.answer;
+        faqList.appendChild(d);
+      });
+
+      // 8. Final Banner & Footer
+      document.getElementById("final-eyebrow").textContent = c.finalBanner.eyebrow;
+      document.getElementById("final-title").textContent = c.finalBanner.title;
+      document.getElementById("final-subcopy").textContent = c.finalBanner.subcopy;
+      document.getElementById("final-img").src = c.finalBanner.image.src;
+      document.getElementById("final-img").alt = c.finalBanner.image.alt;
+
+      document.getElementById("footer-note").textContent = c.brand.footerNote;
+      document.getElementById("footer-disclaimer").textContent = c.brand.disclaimer;
+
+      // GSAP ScrollTrigger: Word-by-Word Reveal + Slide-to-Slide Transitions + Progress Dots
+      var slideDots = document.querySelectorAll(".slide-dot");
+      var slides = document.querySelectorAll(".slide-section");
+
+      function setActiveDot(index) {
+        slideDots.forEach(function (dot, i) {
+          dot.classList.toggle("is-active", i === index);
+        });
+      }
+
+      if (window.gsap && window.ScrollTrigger && !prefersReducedMotion) {
+        try {
+          gsap.registerPlugin(ScrollTrigger);
+
+          // 1. Word-by-word reveal (pinned until last word lights up, reversible on scroll back)
+          if (wordSpans.length) {
+            gsap.set(wordSpans, { color: "#2a2a2e", opacity: 1 });
+            var wordTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: "#statement",
+                start: "top top",
+                end: window.innerWidth < 768 ? "+=110%" : "+=150%",
+                pin: true,
+                pinSpacing: true,
+                scrub: 0.35,
+                anticipatePin: 1,
+              },
+            });
+
+            wordSpans.forEach(function (span, i) {
+              var targetColor = span.classList.contains("is-key") ? "#d9ff00" : "#ffffff";
+              wordTl.to(
+                span,
+                {
+                  color: targetColor,
+                  opacity: 1,
+                  duration: 0.05,
+                  ease: "none",
+                },
+                i * 0.2
+              );
+            });
+          }
+
+          // 2. Slide-to-slide scrolling for Hero, Statement, Train, Fuel, Recover
+          var isDesktop = window.innerWidth >= 960;
+          slides.forEach(function (slide, idx) {
+            var inner = slide.querySelector(".slide-inner");
+            var dim = slide.querySelector(".slide-dim");
+
+            ScrollTrigger.create({
+              trigger: slide,
+              start: "top 55%",
+              end: "bottom 55%",
+              onEnter: function () {
+                setActiveDot(idx);
+              },
+              onEnterBack: function () {
+                setActiveDot(idx);
+              },
+            });
+
+            // Never pin sections taller than the screen (especially on phones or Fuel/Train)
+            var fitsViewport = slide.scrollHeight <= window.innerHeight + 24;
+            var shouldPin = isDesktop && idx !== 1 && fitsViewport;
+
+            if (shouldPin) {
+              ScrollTrigger.create({
+                trigger: slide,
+                start: "top top",
+                end: "bottom top",
+                pin: true,
+                pinSpacing: false,
+                anticipatePin: 1,
+              });
+            }
+
+            if (idx < slides.length - 1 && inner && dim) {
+              gsap.to(inner, {
+                scale: 0.94,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: slide,
+                  start: fitsViewport ? "top top" : "bottom bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              });
+              gsap.to(dim, {
+                opacity: 0.65,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: slide,
+                  start: fitsViewport ? "top top" : "bottom bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              });
+            }
+          });
+
+          window.addEventListener("load", function () {
+            ScrollTrigger.refresh();
+          });
+        } catch (err) {
+          wordSpans.forEach(function (span) {
+            span.style.color = "";
+            span.classList.add("is-lit");
+          });
+        }
+      }
+
+      // Reveal on Scroll
+      var reveals = document.querySelectorAll(".reveal");
+      if (!prefersReducedMotion && "IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        reveals.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        reveals.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      // Scroll Progress & Slow Zoom on Story Media
+      var progressBar = document.getElementById("scroll-progress-bar");
+      var zoomTargets = document.querySelectorAll("[data-zoom]");
+      var scrollTicking = false;
+
+      function updateScrollEffects() {
+        scrollTicking = false;
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        progressBar.style.width = pct + "%";
+
+        if (prefersReducedMotion) return;
+        var vh = window.innerHeight || 800;
+        zoomTargets.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > vh) return;
+          var p = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+          el.style.setProperty("--p", p.toFixed(3));
+        });
+      }
+
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateScrollEffects);
+          }
+        },
+        { passive: true }
+      );
+      updateScrollEffects();
+
+      // Floating Lime-Green Particles (paused on reduced motion or hidden tab)
+      var canvas = document.getElementById("particle-canvas");
+      if (canvas && canvas.getContext && !prefersReducedMotion) {
+        var ctx = canvas.getContext("2d");
+        var particles = [];
+        var count = window.innerWidth < 768 ? 18 : 34;
+
+        function resizeCanvas() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function initParticles() {
+          particles = [];
+          for (var i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * window.innerWidth,
+              y: Math.random() * window.innerHeight,
+              r: 1 + Math.random() * 2,
+              vy: -(0.12 + Math.random() * 0.25),
+              vx: (Math.random() - 0.5) * 0.15,
+              alpha: 0.15 + Math.random() * 0.4,
+            });
+          }
+        }
+
+        function drawParticles() {
+          if (document.hidden) {
+            requestAnimationFrame(drawParticles);
+            return;
+          }
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) {
+              p.y = window.innerHeight + 10;
+              p.x = Math.random() * window.innerWidth;
+            }
+            if (p.x < -10) p.x = window.innerWidth + 10;
+            if (p.x > window.innerWidth + 10) p.x = -10;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(217, 255, 0, " + p.alpha + ")";
+            ctx.fill();
+          }
+          requestAnimationFrame(drawParticles);
+        }
+
+        resizeCanvas();
+        initParticles();
+        window.addEventListener("resize", resizeCanvas, { passive: true });
+        requestAnimationFrame(drawParticles);
+      }
+    })();
+  </script>
+</body>
+</html>

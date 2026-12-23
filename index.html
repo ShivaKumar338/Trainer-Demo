@@ -56,33 +56,14 @@
       </div>
     </div>
 
-    <!-- 3. Before / After Drag Slider (hidden until real, consented photos are added) -->
+    <!-- 3. Before / After Drag Slider -->
     <section id="slider-section" class="section reveal" aria-labelledby="slider-title" hidden>
       <div class="container">
         <p id="slider-eyebrow" class="eyebrow"></p>
         <h2 id="slider-title" class="section-title"></h2>
         <p id="slider-note" class="slider-note"></p>
 
-        <div class="ba-wrapper" id="ba-wrapper">
-          <img id="ba-after-img" class="ba-img" src="" alt="" />
-          <div class="ba-before-layer" id="ba-before-layer">
-            <img id="ba-before-img" class="ba-img" src="" alt="" />
-          </div>
-          <span id="ba-before-label" class="ba-label ba-label-before"></span>
-          <span id="ba-after-label" class="ba-label ba-label-after"></span>
-          <div class="ba-divider" id="ba-divider">
-            <div class="ba-handle" aria-hidden="true">↔</div>
-          </div>
-          <input
-            id="ba-range"
-            class="ba-range"
-            type="range"
-            min="5"
-            max="95"
-            value="50"
-            aria-label="Drag to compare before and after placeholder images"
-          />
-        </div>
+        <div class="ba-grid" id="ba-grid"></div>
       </div>
     </section>
 
@@ -260,26 +241,87 @@
       document.getElementById("marquee-text-1").textContent = c.marquee.phrase;
       document.getElementById("marquee-text-2").textContent = c.marquee.phrase;
 
-      // 3. Before / After Slider (hidden unless c.slider.show is true)
+      // 3. Before / After Sliders (hidden unless c.slider.show is true)
       var sliderSection = document.getElementById("slider-section");
-      if (c.slider.show) {
+      if (c.slider.show && c.slider.pairs && c.slider.pairs.length) {
         sliderSection.hidden = false;
         document.getElementById("slider-eyebrow").textContent = c.slider.eyebrow;
         document.getElementById("slider-title").textContent = c.slider.title;
         document.getElementById("slider-note").textContent = c.slider.note;
-        document.getElementById("ba-before-label").textContent = c.slider.beforeLabel;
-        document.getElementById("ba-after-label").textContent = c.slider.afterLabel;
-        document.getElementById("ba-before-img").src = c.slider.beforeImage.src;
-        document.getElementById("ba-before-img").alt = c.slider.beforeImage.alt;
-        document.getElementById("ba-after-img").src = c.slider.afterImage.src;
-        document.getElementById("ba-after-img").alt = c.slider.afterImage.alt;
 
-        var range = document.getElementById("ba-range");
-        var beforeLayer = document.getElementById("ba-before-layer");
-        var divider = document.getElementById("ba-divider");
-        range.addEventListener("input", function () {
-          beforeLayer.style.clipPath = "inset(0 " + (100 - this.value) + "% 0 0)";
-          divider.style.left = this.value + "%";
+        var baGrid = document.getElementById("ba-grid");
+        c.slider.pairs.forEach(function (pair, idx) {
+          var card = document.createElement("div");
+          card.className = "ba-card";
+
+          var label = document.createElement("h3");
+          label.className = "ba-card-label";
+          label.textContent = pair.label;
+          card.appendChild(label);
+
+          var wrapper = document.createElement("div");
+          wrapper.className = "ba-wrapper";
+
+          var afterImg = document.createElement("img");
+          afterImg.className = "ba-img";
+          afterImg.src = pair.afterImage.src;
+          afterImg.alt = pair.afterImage.alt;
+
+          var beforeLayer = document.createElement("div");
+          beforeLayer.className = "ba-before-layer";
+          var beforeImg = document.createElement("img");
+          beforeImg.className = "ba-img";
+          beforeImg.src = pair.beforeImage.src;
+          beforeImg.alt = pair.beforeImage.alt;
+          beforeLayer.appendChild(beforeImg);
+
+          var beforeTag = document.createElement("span");
+          beforeTag.className = "ba-label ba-label-before";
+          beforeTag.textContent = c.slider.beforeLabel;
+
+          var afterTag = document.createElement("span");
+          afterTag.className = "ba-label ba-label-after";
+          afterTag.textContent = c.slider.afterLabel;
+
+          var divider = document.createElement("div");
+          divider.className = "ba-divider";
+          var handle = document.createElement("div");
+          handle.className = "ba-handle";
+          handle.setAttribute("aria-hidden", "true");
+          handle.textContent = "↔";
+          divider.appendChild(handle);
+
+          var range = document.createElement("input");
+          range.className = "ba-range";
+          range.type = "range";
+          range.min = "0";
+          range.max = "100";
+          range.value = "50";
+          range.setAttribute(
+            "aria-label",
+            pair.label + ": drag to compare before and after images"
+          );
+
+          function updatePosition(val) {
+            var clamped = Math.max(0, Math.min(100, Number(val)));
+            beforeLayer.style.clipPath = "inset(0 " + (100 - clamped) + "% 0 0)";
+            divider.style.left = clamped + "%";
+          }
+
+          range.addEventListener("input", function () {
+            updatePosition(this.value);
+          });
+
+          updatePosition(50);
+
+          wrapper.appendChild(afterImg);
+          wrapper.appendChild(beforeLayer);
+          wrapper.appendChild(beforeTag);
+          wrapper.appendChild(afterTag);
+          wrapper.appendChild(divider);
+          wrapper.appendChild(range);
+          card.appendChild(wrapper);
+          baGrid.appendChild(card);
         });
       }
 

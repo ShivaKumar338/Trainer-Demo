@@ -48,22 +48,38 @@ window.SITE_CONTENT = {
       "CORESHIFT COACHING • HYDERABAD • PRACTICAL STRUCTURE • NO CRASH DIETS • REAL CONSISTENCY",
   },
 
-  // 3. Before / After Drag Slider (hidden until real, consented client photos are available)
+  // 3. Before / After Drag Slider
   slider: {
-    show: false,
-    eyebrow: "VISUAL COMPARISON [PLACEHOLDER]",
-    title: "PROGRESS SLIDER DEMO",
-    note: "Placeholder component for portfolio demonstration. Replace with real, consented client photos when available — no results implied.",
-    beforeLabel: "BEFORE [PLACEHOLDER]",
-    afterLabel: "AFTER [PLACEHOLDER]",
-    beforeImage: {
-      src: "",
-      alt: "Before photo",
-    },
-    afterImage: {
-      src: "",
-      alt: "After photo",
-    },
+    show: true,
+    eyebrow: "VISUAL COMPARISON",
+    title: "See the slider in action",
+    note: "AI-generated illustration. Not real clients or results.",
+    beforeLabel: "Before",
+    afterLabel: "After",
+    pairs: [
+      {
+        label: "Person 1",
+        beforeImage: {
+          src: "1-fat.png",
+          alt: "Person 1 before transformation (AI-generated illustration)",
+        },
+        afterImage: {
+          src: "1-fit.png",
+          alt: "Person 1 after transformation (AI-generated illustration)",
+        },
+      },
+      {
+        label: "Person 2",
+        beforeImage: {
+          src: "2-fat.png",
+          alt: "Person 2 before transformation (AI-generated illustration)",
+        },
+        afterImage: {
+          src: "2-fit.png",
+          alt: "Person 2 after transformation (AI-generated illustration)",
+        },
+      },
+    ],
   },
 
   // 4. About the Coach
